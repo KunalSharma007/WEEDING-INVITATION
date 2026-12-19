@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manish & Tannu · Wedding Invitation</title>
+<meta name="description" content="Wedding invitation of Manish & Tannu · 21–29 January 2027 · Indore & Jaipur">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:wght@300;400;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#efe6d4;
+    --paper:#fffdf8;
+    --paper-2:#f9f3e7;
+    --maroon:#7f1d2b;
+    --maroon-d:#571321;
+    --gold:#a67b2c;
+    --gold-l:#e6cb8f;
+    --green:#2e5a48;
+    --ink:#2f1f1d;
+    --muted:#7d6a64;
+    --blush:#f8ebe7;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Lato',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--cream);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+    background:radial-gradient(circle, rgba(166,123,44,.12) 1px, transparent 1.4px) 0 0/22px 22px;
+  }
+  a{color:inherit}
+
+  /* ---------- Opening envelope ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:100;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 30% 20%, #9a3442, var(--maroon) 45%, var(--maroon-d));
+    transition:opacity 1s ease, visibility 1s;
+  }
+  #intro.hide{opacity:0;visibility:hidden}
+  .env{position:relative;width:min(84vw,400px);aspect-ratio:1.45/1;cursor:pointer;outline:none;filter:drop-shadow(0 22px 36px rgba(0,0,0,.35));animation:float 4.5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .env .body{
+    position:absolute;inset:0;background:var(--paper);border-radius:8px;
+    background-image:linear-gradient(to top right,transparent 49.5%,#e6d6b8 50%,transparent 50.5%),linear-gradient(to top left,transparent 49.5%,#e6d6b8 50%,transparent 50.5%);
+  }
+  .env .flap{position:absolute;top:0;left:0;right:0;height:56%;background:linear-gradient(#fffdf8,#f2e8d6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1s ease;z-index:3;border-radius:8px 8px 0 0}
+  .env.open .flap{transform:rotateX(180deg);z-index:0}
+  .env .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b8443f,var(--maroon) 70%);display:flex;align-items:center;justify-content:center;color:var(--gold-l);font-family:'Noto Sans Devanagari';font-size:28px;box-shadow:0 6px 14px rgba(0,0,0,.28);transition:opacity .5s, transform .5s}
+  .env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  .env .intro-text{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:2;font-family:var(--serif);color:var(--maroon);font-size:clamp(20px,4.6vw,27px);font-weight:600}
+  .env .intro-text small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:6px;font-weight:400}
+  .tap-hint{margin-top:30px;color:var(--gold-l);font-size:13px;letter-spacing:3px;text-transform:uppercase;animation:blink 2.4s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:.45}50%{opacity:1}}
+
+  /* ---------- Site ---------- */
+  #site{opacity:0;transition:opacity 1.2s ease;position:relative;z-index:1}
+  #site.show{opacity:1}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  section{position:relative;padding:88px 0}
+
+  /* ---------- Paper sheet (page look with curled corner) ---------- */
+  .card{
+    position:relative;border-radius:3px;padding:52px 40px;
+    background:
+      /* curled bottom-right corner */
+      linear-gradient(315deg, #efe4cd 0 30px, transparent 30px) right bottom / 64px 64px no-repeat,
+      linear-gradient(315deg, transparent 0 31px, #ffffff 31px, #f3ead8 60%, #e8dbbd 100%) right bottom / 64px 64px no-repeat,
+      /* paper grain */
+      radial-gradient(circle, rgba(166,123,44,.06) 1px, transparent 1.4px) 0 0 / 16px 16px,
+      linear-gradient(180deg,var(--paper),var(--paper-2));
+    box-shadow:
+      0 1px 0 #e6dac2,
+      0 2px 0 #f4eddf,
+      0 3px 0 #e6dac2,
+      0 4px 0 #f4eddf,
+      0 22px 46px rgba(87,19,33,.16);
+  }
+  .card::before{content:"";position:absolute;inset:12px;border:1px solid var(--gold);border-radius:2px;pointer-events:none}
+  .card::after{content:"";position:absolute;inset:18px;border:1px solid rgba(166,123,44,.35);border-radius:2px;pointer-events:none}
+  .corner{position:absolute;width:56px;height:56px;pointer-events:none;
+    background:radial-gradient(circle, var(--gold) 1.8px, transparent 2.4px) 0 0/11px 11px;
+    -webkit-mask:linear-gradient(135deg,#000 0%,transparent 55%);mask:linear-gradient(135deg,#000 0%,transparent 55%)}
+  .corner.tl{top:8px;left:8px}
+  .corner.tr{top:8px;right:8px;transform:scaleX(-1)}
+  .corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}
+  .corner.br{bottom:8px;right:8px;transform:scale(-1,-1)}
+
+  .eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1,h2,h3,h4{font-family:var(--serif);color:var(--maroon);font-weight:600;line-height:1.15}
+  h2{font-size:clamp(32px,5.4vw,46px)}
+  .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto;color:var(--gold);font-size:14px;width:100%}
+  .rule::before,.rule::after{content:"";height:1px;width:86px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  .section-head{text-align:center;margin-bottom:34px}
+  .section-head .eyebrow{display:block;margin-bottom:10px}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease, transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:60px 0;max-width:820px;margin:0 auto;padding-left:22px;padding-right:22px}
+  .hero .card{width:100%;text-align:center;padding:64px 36px 58px}
+  .om{font-family:'Noto Sans Devanagari';color:var(--gold);font-size:34px;line-height:1;margin-bottom:6px;text-shadow:0 0 14px rgba(230,203,143,.5)}
+  .shloka{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:15px;line-height:1.6}
+  .hero-title{font-size:clamp(40px,8vw,64px);margin-top:18px;letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--maroon),#b5485a,var(--gold),var(--maroon));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+  @keyframes shine{from{background-position:0% 50%}to{background-position:250% 50%}}
+  .hero-sub{font-family:var(--serif);font-size:clamp(17px,2.4vw,21px);color:var(--maroon-d);margin-top:6px;font-style:italic}
+  .date-row{display:flex;justify-content:center;align-items:center;gap:18px;margin:26px 0 0;color:var(--maroon)}
+  .date-row .big{font-family:var(--serif);font-size:64px;font-weight:600;line-height:1}
+  .date-row .meta{text-align:left;font-size:15px;letter-spacing:2px;text-transform:uppercase;line-height:1.5}
+  .date-row .sep{width:1px;height:50px;background:var(--gold)}
+  .names{margin-top:30px}
+  .name{font-family:var(--serif);font-weight:600;color:var(--maroon);font-size:clamp(44px,9vw,74px);line-height:1.1;opacity:0;animation:rise 1.4s ease forwards}
+  .name.b{animation-delay:.35s}
+  .and{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:clamp(20px,3vw,26px);margin:4px 0;opacity:0;animation:rise 1.2s .2s ease forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+  .monogram{margin:30px auto 0;width:170px;height:170px;position:relative;display:flex;align-items:center;justify-content:center}
+  .monogram .ring{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle, var(--gold) 2px, transparent 2.6px) 0 0/100% 100%;
+    -webkit-mask:radial-gradient(circle, transparent 70px, #000 71px, #000 80px, transparent 81px);mask:radial-gradient(circle, transparent 70px, #000 71px, #000 80px, transparent 81px);
+    animation:spin 36s linear infinite}
+  .monogram .ring2{position:absolute;inset:14px;border-radius:50%;border:1px solid var(--gold-l)}
+  .monogram .letters{font-family:var(--serif);font-style:italic;font-weight:600;font-size:78px;color:var(--maroon);position:relative;z-index:2}
+  .monogram .letters span:last-child{margin-left:-8px;color:var(--maroon-d)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .to-guest{margin:30px auto 0;max-width:360px;text-align:left;font-size:14px;color:var(--ink)}
+  .to-guest .row{display:flex;align-items:flex-end;gap:10px;margin-top:12px}
+  .to-guest .row span{white-space:nowrap;color:var(--maroon)}
+  .to-guest .row i{flex:1;border-bottom:1px dotted var(--maroon);height:14px}
+  .scroll-cue{margin-top:38px;color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:blink 2.4s ease-in-out infinite}
+
+  /* ---------- Invitation ---------- */
+  .invite .card{text-align:center;padding:60px 46px}
+  .invite p{font-family:var(--serif);font-size:clamp(19px,2.5vw,22px);line-height:1.75;color:var(--ink)}
+  .invite .greet{font-style:italic;color:var(--maroon-d);margin-bottom:16px}
+  .family-line{margin-top:30px}
+  .family-line .who{font-family:var(--serif);font-weight:600;color:var(--maroon);font-size:clamp(30px,4.6vw,40px);line-height:1.2}
+  .family-line .lbl{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .family-line p{font-size:16px;line-height:1.85;color:var(--ink);font-family:var(--sans)}
+  .invite .call{margin-top:34px;font-family:var(--serif);font-size:clamp(20px,2.8vw,24px);color:var(--maroon);font-weight:600;line-height:1.5}
+
+  /* ---------- Programme ---------- */
+  .prog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:620px){.prog-grid{grid-template-columns:1fr}}
+  .event{
+    position:relative;overflow:hidden;text-align:center;padding:26px 22px;border-radius:4px;
+    background:linear-gradient(180deg,#fffdf8,#f6ecdc);
+    border:1px solid var(--gold-l);box-shadow:0 8px 22px rgba(87,19,33,.07);
+    opacity:0;transform:translateY(22px);
+    transition:opacity .8s ease, transform .8s ease, box-shadow .4s ease;
+  }
+  .event.in{opacity:1;transform:none}
+  .event:hover{box-shadow:0 14px 30px rgba(87,19,33,.14)}
+  .event::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(230,203,143,.35),transparent);transform:skewX(-18deg);transition:left 1.1s ease}
+  .event:hover::after{left:130%}
+  .event .idx{font-family:var(--serif);color:var(--gold);font-size:14px;letter-spacing:3px}
+  .event h3{font-size:24px;margin:8px 0 10px}
+  .event .d{font-size:14px;font-weight:700;letter-spacing:.5px}
+  .event .t{margin-top:4px;font-size:14px;color:var(--gold);font-weight:700}
+  .event .dots{margin-top:12px;color:var(--gold);letter-spacing:6px;font-size:10px}
+
+  /* ---------- Reception (dark card) ---------- */
+  .reception-card{
+    background:radial-gradient(circle, rgba(230,203,143,.16) 1.2px, transparent 1.6px) 0 0/18px 18px, linear-gradient(160deg,var(--maroon),var(--maroon-d));
+    color:#fbf1e0;border-radius:4px;padding:56px 36px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 24px 50px rgba(87,19,33,.3);
+    opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease;
+  }
+  .reception-card.in{opacity:1;transform:none}
+  .reception-card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(230,203,143,.55);border-radius:2px;pointer-events:none}
+  .reception-card .eyebrow{color:var(--gold-l)}
+  .reception-card h2{color:#fbf1e0;font-size:clamp(28px,4.4vw,38px)}
+  .reception-card .when{font-family:var(--serif);font-size:clamp(22px,3.4vw,28px);margin-top:20px;color:#fff;font-weight:600}
+  .reception-card .time{font-size:15px;margin-top:4px;color:#f3dfbc;letter-spacing:1px}
+  .reception-card .venue{font-family:var(--serif);font-size:clamp(26px,4vw,34px);color:var(--gold-l);margin-top:22px;font-weight:600}
+  .reception-card .addr{font-size:15px;margin-top:6px;color:#ecd6b4}
+
+  .map-btn{display:inline-block;margin-top:24px;padding:10px 22px;border-radius:999px;background:var(--maroon);color:#fbf1e0;text-decoration:none;font-size:13px;letter-spacing:1px;font-weight:700;text-transform:uppercase;transition:background .25s, transform .25s}
+  .map-btn:hover{background:var(--maroon-d);transform:translateY(-2px)}
+  .reception-card .map-btn{background:#fbf1e0;color:var(--maroon)}
+  .reception-card .map-btn:hover{background:var(--gold-l)}
+
+  .note{margin-top:22px;background:var(--blush);border-left:3px solid var(--maroon);border-radius:4px;padding:20px 24px;font-size:15px;line-height:1.8;color:var(--maroon-d);text-align:left}
+  .note b{color:var(--maroon)}
+
+  /* ---------- Venues & countdown ---------- */
+  .venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:620px){.venue-grid{grid-template-columns:1fr}}
+  .venue-card{padding:32px 26px;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease}
+  .venue-card.in{opacity:1;transform:none}
+  .venue-card h3{font-size:30px}
+  .venue-card p{font-size:15px;line-height:1.8;margin-top:10px;color:var(--ink)}
+  .venue-card p b{color:var(--maroon)}
+
+  .countdown-band{text-align:center}
+  .countdown{display:flex;justify-content:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+  .cd{min-width:92px;background:var(--paper);border:1px solid var(--gold-l);border-radius:4px;padding:16px 10px;box-shadow:0 8px 20px rgba(87,19,33,.07)}
+  .cd b{display:block;font-family:var(--serif);color:var(--maroon);font-size:40px;font-weight:600;line-height:1}
+  .cd span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+  /* ---------- Family ---------- */
+  .fam-two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media (max-width:620px){.fam-two{grid-template-columns:1fr}}
+  .fam-group{padding:26px 0;border-top:1px solid var(--gold-l);text-align:center}
+  .fam-group h4{font-size:24px;color:var(--green);margin-bottom:12px}
+  .fam-group p{font-size:15px;line-height:1.9;color:var(--green)}
+  .bal{font-family:var(--serif);font-size:19px;font-style:italic;color:var(--maroon);font-weight:600}
+
+  /* ---------- Sender ---------- */
+  .sender .card{text-align:center;padding:56px 40px}
+  .sender-lbl{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .sender-nm{font-family:var(--serif);font-size:clamp(28px,4vw,36px);color:var(--maroon);font-weight:600;margin:8px 0 14px}
+  .sender-info{font-size:15px;line-height:1.9}
+  .sender-info a{color:var(--maroon-d);text-decoration:none;font-weight:700}
+  .sender-info a:hover{text-decoration:underline}
+  .sponsors{margin-top:26px;font-size:15px;line-height:1.9;color:var(--maroon-d)}
+  .sponsors b{font-family:var(--serif);font-size:18px;color:var(--maroon);font-weight:600}
+  .thanks{margin-top:34px;font-family:var(--serif);font-size:clamp(24px,3.4vw,30px);color:var(--maroon);font-weight:600}
+  .thanks small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:8px;font-weight:400}
+
+  footer{position:relative;z-index:1;text-align:center;padding:40px 20px 70px;color:var(--muted);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+
+  /* ---------- Music control ---------- */
+  #music{
+    position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+    background:var(--paper);border:1px solid var(--gold);color:var(--maroon);border-radius:999px;
+    padding:10px 18px 10px 14px;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    box-shadow:0 10px 26px rgba(87,19,33,.18);cursor:pointer;transition:transform .25s;
+  }
+  #music:hover{transform:translateY(-2px)}
+  #music .eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+  #music .eq i{display:block;width:3px;height:4px;background:var(--maroon);border-radius:2px}
+  #music.playing .eq i{animation:eq 1s ease-in-out infinite}
+  #music.playing .eq i:nth-child(2){animation-delay:.2s}
+  #music.playing .eq i:nth-child(3){animation-delay:.4s}
+  #music.playing .eq i:nth-child(4){animation-delay:.1s}
+  @keyframes eq{0%,100%{height:4px}50%{height:14px}}
+  #music.hidden{display:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+    .reveal,.event,.venue-card,.reception-card{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ OPENING ENVELOPE ============ -->
+<div id="intro">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open invitation">
+    <div class="body"></div>
+    <div class="flap"></div>
+    <div class="seal">ॐ</div>
+    <div class="intro-text">Manish &amp; Tannu<small>Wedding · 29 January 2027</small></div>
+  </div>
+  <div class="tap-hint">Tap to open</div>
+</div>
+
+<div id="site">
+
+  <!-- ============ 1. HERO ============ -->
+  <header class="hero">
+    <div class="card reveal in">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="om" aria-hidden="true">ॐ</div>
+      <div class="shloka">Shri Ganeshaya Namah<br>Vakratunda Mahakaya Suryakoti Samaprabha<br>Nirvighnam Kuru Me Deva Sarva Karyeshu Sarvada</div>
+
+      <h1 class="hero-title">A Sacred Wedding</h1>
+      <div class="hero-sub">Blessings Ceremony &amp; Dinner Reception</div>
+
+      <div class="date-row">
+        <div class="big">29</div>
+        <div class="sep"></div>
+        <div class="meta">January 2027<br>Friday</div>
+      </div>
+
+      <div class="names">
+        <div class="name">Manish</div>
+        <div class="and">&amp;</div>
+        <div class="name b">Tannu</div>
+      </div>
+
+      <div class="monogram" aria-label="M and T monogram">
+        <div class="ring"></div>
+        <div class="ring2"></div>
+        <div class="letters"><span>M</span><span>T</span></div>
+      </div>
+
+      <div class="to-guest">
+        <div>To,</div>
+        <div class="row"><span>Mr. / Mrs.</span><i></i></div>
+        <div class="row"><i></i></div>
+        <div class="row"><i></i></div>
+      </div>
+
+      <div class="scroll-cue">Scroll to explore</div>
+    </div>
+  </header>
+
+  <!-- ============ 2. INVITATION ============ -->
+  <section class="invite">
+    <div class="wrap">
+      <div class="card reveal">
+        <div class="corner tl"></div><div class="corner br"></div>
+        <p class="greet">Dear Relatives and Friends,</p>
+        <p>By the infinite grace of our Kuldevi, with joyful hearts and a delighted spirit, this festive occasion has arrived. Our family eagerly awaits your presence and your blessings. It is a moment of celebration for our beloved children.</p>
+
+        <div class="family-line">
+          <div class="lbl">The Groom</div>
+          <div class="who">Chi. Manish</div>
+          <p>Grandson of the late Shri Bhori Lal Ji Sharma<br>
+             Son of Smt. Janki Devi &amp; the late Shri Hari Prasad Ji Sharma<br>
+             Son of Smt. Anokhi Sharma &amp; Shri Ratan Lal Ji Sharma</p>
+        </div>
+
+        <div class="rule">✦ ✦ ✦</div>
+
+        <div class="family-line">
+          <div class="lbl">The Bride</div>
+          <div class="who">Sau. Kan. Tannu (Jaya)</div>
+          <p>Granddaughter of Smt. Reshyam Devi &amp; the late Shri Ganga Prasad Ji Bharadwaj<br>
+             Daughter of Smt. Maya Devi &amp; Shri Santosh Ji Bharadwaj<br>
+             Rajgarh Dhamared, Rajasthan</p>
+        </div>
+
+        <div class="rule">❦</div>
+        <p class="call">Together with their families, we joyfully invite you to the wedding of Manish &amp; Tannu and to bless the newlywed couple with your presence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PROGRAMME ============ -->
+  <section class="programme">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Wedding Schedule</span>
+        <h2>Ceremonies &amp; Rituals</h2>
+        <div class="rule">❦</div>
+      </div>
+
+      <div class="prog-grid">
+        <div class="event d1"><div class="idx">I</div><h3>Shri Ganesh Puja / Lagna</h3><div class="d">Thursday, 21 January 2027</div><div class="t">11:00 AM</div><div class="dots">• • •</div></div>
+        <div class="event d2"><div class="idx">II</div><h3>Haldi</h3><div class="d">Friday, 22 January 2027</div><div class="t">4:00 PM</div><div class="dots">• • •</div></div>
+        <div class="event d3"><div class="idx">III</div><h3>Tel / Chak</h3><div class="d">Saturday, 23 January 2027</div><div class="t">12:00 Noon</div><div class="dots">• • •</div></div>
+        <div class="event d4"><div class="idx">IV</div><h3>Mahila Sangeet</h3><div class="d">Saturday, 23 January 2027</div><div class="t">11:00 AM</div><div class="dots">• • •</div></div>
+        <div class="event d5"><div class="idx">V</div><h3>Var Nikasi</h3><div class="d">Sunday, 24 January 2027</div><div class="t">5:00 PM</div><div class="dots">• • •</div></div>
+        <div class="event d6"><div class="idx">VI</div><h3>Shubh Lagna (Pheras)</h3><div class="d">Monday, 25 January 2027</div><div class="t">Night, as per auspicious muhurat</div><div class="dots">• • •</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. RECEPTION ============ -->
+  <section class="reception">
+    <div class="wrap">
+      <div class="reception-card reveal">
+        <span class="eyebrow">Main Celebration</span>
+        <h2>Blessings Ceremony &amp; Dinner Reception</h2>
+        <div class="when">Friday, 29 January 2027</div>
+        <div class="time">From 7:00 PM onwards</div>
+        <div class="venue">Bodana Farm House</div>
+        <div class="addr">Behind Greater Baba, Airport Road, Indore</div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bodana+Farm+House+Airport+Road+Indore" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+
+      <div class="note reveal">
+        <b>Note:</b> The Barat (groom's procession) departs from Indore on <b>Sunday, 24 January 2027 at 9:00 PM</b> and proceeds to the residence of <b>Shri Santosh Ji Bharadwaj, Jaipur</b> at <b>Laxmi Paradise Bal Vihar Vistar, 80 Feet Road, Gokulpura, Jaipur</b>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. VENUES & COUNTDOWN ============ -->
+  <section class="venues">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Venues</span>
+        <h2>Where to Find Us</h2>
+        <div class="rule">❦</div>
+      </div>
+
+      <div class="venue-grid">
+        <div class="venue-card card">
+          <div class="corner tl"></div><div class="corner br"></div>
+          <span class="eyebrow">Indore</span>
+          <h3 style="margin-top:8px">Bodana Farm House</h3>
+          <p>Blessings Ceremony &amp; Dinner Reception<br><b>29 January 2027 · 7:00 PM onwards</b><br>Behind Greater Baba, Airport Road, Indore</p>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bodana+Farm+House+Airport+Road+Indore" target="_blank" rel="noopener">Open Map</a>
+        </div>
+        <div class="venue-card card">
+          <div class="corner tl"></div><div class="corner br"></div>
+          <span class="eyebrow">Jaipur</span>
+          <h3 style="margin-top:8px">Laxmi Paradise</h3>
+          <p>Barat reception venue<br><b>Bal Vihar Vistar, 80 Feet Road</b><br>Gokulpura, Jaipur</p>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Laxmi+Paradise+Gokulpura+80+Feet+Road+Jaipur" target="_blank" rel="noopener">Open Map</a>
+        </div>
+      </div>
+
+      <div class="countdown-band reveal" style="margin-top:58px">
+        <span class="eyebrow">Counting Down To The Celebration</span>
+        <div class="countdown">
+          <div class="cd"><b id="d">--</b><span>Days</span></div>
+          <div class="cd"><b id="h">--</b><span>Hours</span></div>
+          <div class="cd"><b id="m">--</b><span>Minutes</span></div>
+          <div class="cd"><b id="s">--</b><span>Seconds</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. FAMILY ============ -->
+  <section class="family">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">With Blessings From</span>
+        <h2>Our Families</h2>
+        <div class="rule">❦</div>
+      </div>
+
+      <div class="card reveal">
+        <div class="corner tl"></div><div class="corner br"></div>
+        <div class="fam-two">
+          <div class="fam-group" style="border-top:none;padding-top:0">
+            <h4>Well-wishers</h4>
+            <p>Ramprasad Ji, Jagdish Ji<br>Ramesh Ji, Radheshyam Ji<br>Mohan Ji, Rajendra Ji<br>Kanhaiya Ji, Santosh Ji, Devkinand Ji<br>Vishnu Ji, Pintu, Kishan, Surendra<br>Vijay, Ganesh, Vivek, Kunal<br>and the entire Bharatuniya family</p>
+          </div>
+          <div class="fam-group" style="border-top:none;padding-top:0">
+            <h4>Humbly</h4>
+            <p>Smt. Anokhi Sharma &amp; Shri Ratan Lal Ji Sharma<br>Smt. Rakhi Sharma &amp; Shri Rohit Ji Sharma</p>
+          </div>
+        </div>
+
+        <div class="fam-group">
+          <h4>Welcoming Family</h4>
+          <p>Smt. Kajodi &amp; the late Shri Ram Kishore Ji Sharma<br>Late Smt. Kalyani (Pappi) &amp; Shri Purushottam Ji Sharma<br>Smt. Urmila &amp; the late Shri Indraraj Sharma<br>Late Smt. Lalita Bai &amp; Shri Babulal Ji Sharma<br>Late Smt. Prabho Bai &amp; Shri Jagmohan Ji Sharma</p>
+        </div>
+
+        <div class="fam-group">
+          <h4>Maternal Side</h4>
+          <p>Smt. Patasi Sharma &amp; Shri Ramchandra Ji Sharma<br>Smt. Manbari Devi &amp; the late Shri Ramkishori Ji Sharma<br>Smt. Meena Sharma &amp; Shri Shivpal Ji Sharma<br>Smt. Rekha Sharma &amp; Shri Satish Ji Sharma<br>Smt. Pinki Sharma &amp; Shri Vijendra Ji Sharma<br>Smt. Kalpana Sharma &amp; Shri Omprakash Ji Sharma<br>Smt. Pooja Sharma &amp; Shri Jamnalal Ji Sharma<br>Smt. Deepika Sharma &amp; Shri Hemant Ji Sharma<br>and the entire Bharadwaj family</p>
+        </div>
+
+        <div class="fam-group">
+          <h4>Children's Note</h4>
+          <p>We will dance, we will sing, we will hug you all,<br>laughing and singing, we will bring Chachi along!<br><span class="bal">— Achintya &amp; Parth</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. SENDER ============ -->
+  <section class="sender">
+    <div class="wrap">
+      <div class="card reveal">
+        <div class="corner tl"></div><div class="corner br"></div>
+        <div class="sender-lbl">Sent By</div>
+        <div class="sender-nm">Shri Ratan Lal Ji Sharma</div>
+        <div class="sender-info">
+          114, E-Chandan Nagar, Indore (M.P.)<br>
+          <a href="tel:+919826621439">+91 98266 21439</a> · <a href="tel:+919406666456">+91 94066 66456</a> · <a href="tel:+917730022222">+91 77300 22222</a>
+        </div>
+        <div class="sponsors">
+          <div class="sender-lbl">Supported By</div>
+          <b>Sharma Motors</b><br>
+          <b>RR 3D Studio</b><br>
+          <b>RR Furniture</b>
+        </div>
+        <div class="thanks">Manish &amp; Tannu<small>Wedding · 29 January 2027 · Indore</small></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>With love · Manish &amp; Tannu</footer>
+</div>
+
+<!-- Music control -->
+<button id="music" class="hidden" aria-label="Toggle music">
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+  <span id="musicLbl">Music On</span>
+</button>
+
+<script>
+  /* ---------- Opening envelope ---------- */
+  const intro = document.getElementById('intro');
+  const env = document.getElementById('env');
+  const site = document.getElementById('site');
+  let opened = false;
+  function openInvite(){
+    if(opened) return; opened = true;
+    env.classList.add('open');
+    setTimeout(()=>{ intro.classList.add('hide'); site.classList.add('show'); }, 900);
+    setTimeout(()=>{ intro.style.display='none'; }, 1900);
+    document.getElementById('music').classList.remove('hidden');
+    startMusic();          // opening the invitation is a user gesture, so audio is allowed
+  }
+  env.addEventListener('click', openInvite);
+  env.addEventListener('keydown', e=>{ if(e.key==='Enter') openInvite(); });
+
+  /* ---------- Scroll reveal ---------- */
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(!en.isIntersecting) return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('.event').forEach((ev,i)=>setTimeout(()=>ev.classList.add('in'), i*120));
+      io.unobserve(en.target);
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal, .venue-card, .reception-card, .event').forEach(el=>{
+    if(!el.classList.contains('in')) io.observe(el);
+  });
+
+  /* ---------- Countdown: 29 Jan 2027, 7 PM IST ---------- */
+  const target = new Date('2027-01-29T19:00:00+05:30').getTime();
+  function tick(){
+    const diff = target - Date.now();
+    const pad = n => String(n).padStart(2,'0');
+    if(diff <= 0){
+      document.querySelector('.countdown').innerHTML = '<div class="cd" style="min-width:220px"><b style="font-size:26px">The celebration has begun</b></div>';
+      return;
+    }
+    document.getElementById('d').textContent = pad(Math.floor(diff/86400000));
+    document.getElementById('h').textContent = pad(Math.floor(diff%86400000/3600000));
+    document.getElementById('m').textContent = pad(Math.floor(diff%3600000/60000));
+    document.getElementById('s').textContent = pad(Math.floor(diff%60000/1000));
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- Background music (generated live in the browser) ---------- */
+  let ctx=null, master=null, send=null, loopTimer=null, playingMusic=false;
+  const BEAT = 0.62;
+  const MELODY = [
+    [587.33,1],[740.00,.5],[880.00,1],[784.00,.5],[740.00,.5],[659.25,1],
+    [587.33,.5],[659.25,.5],[740.00,1.5],[440.00,.5],[587.33,2]
+  ];
+  const BASS = [[146.83,4.75],[110.00,4.75]];
+  const LOOP_LEN = MELODY.reduce((s,n)=>s+n[1],0) * BEAT;
+
+  function setupAudio(){
+    if(ctx) return;
+    ctx = new (window.AudioContext||window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0.0001;
+    const comp = ctx.createDynamicsCompressor();
+    master.connect(comp); comp.connect(ctx.destination);
+    const delay = ctx.createDelay(); delay.delayTime.value = 0.36;
+    const fb = ctx.createGain(); fb.gain.value = 0.32;
+    send = ctx.createGain(); send.gain.value = 0.22;
+    send.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(master);
+  }
+
+  function note(freq, when, dur, type, vol){
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(vol, when + 0.025);
+    g.gain.exponentialRampToValueAtTime(vol*0.45, when + dur*0.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.9);
+    o.connect(g); g.connect(master); g.connect(send);
+    o.start(when); o.stop(when + dur + 1);
+  }
+
+  function scheduleLoop(t0){
+    let t = t0;
+    MELODY.forEach(([f,b])=>{ note(f, t, b*BEAT*0.95, 'triangle', 0.09); t += b*BEAT; });
+    let tb = t0;
+    BASS.forEach(([f,b])=>{ note(f, tb, b*BEAT, 'sine', 0.10); tb += b*BEAT; });
+  }
+
+  function startMusic(){
+    setupAudio();
+    if(ctx.state==='suspended') ctx.resume();
+    if(playingMusic) return;
+    playingMusic = true;
+    const now = ctx.currentTime + 0.1;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.9, now + 2.5);
+    scheduleLoop(now);
+    loopTimer = setInterval(()=>scheduleLoop(ctx.currentTime + 0.05), LOOP_LEN*1000);
+    setMusicUI(true);
+  }
+
+  function stopMusic(){
+    if(!playingMusic) return;
+    playingMusic = false;
+    clearInterval(loopTimer);
+    const now = ctx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(master.gain.value, now);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 1);
+    setMusicUI(false);
+  }
+
+  function setMusicUI(on){
+    const b = document.getElementById('music');
+    b.classList.toggle('playing', on);
+    document.getElementById('musicLbl').textContent = on ? 'Music On' : 'Music Off';
+  }
+
+  document.getElementById('music').addEventListener('click', ()=>{
+    playingMusic ? stopMusic() : startMusic();
+  });
+</script>
+</body>
+</html>
